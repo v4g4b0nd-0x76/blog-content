@@ -1,0 +1,17 @@
+name: Trigger Blog Rebuild
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger blog repo workflow
+        run: |
+          curl -X POST \
+            -H "Authorization: Bearer ${{ secrets.BLOG_DISPATCH_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            https://api.github.com/repos/v4g4b0nd-0x76/blog/dispatches \
+            -d '{"event_type":"content-updated"}'
